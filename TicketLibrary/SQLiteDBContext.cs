@@ -14,7 +14,15 @@ public class SQLiteDBContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        // TODO: aqui nos quedamos
+        // FLUENT Code
+        // Configuración de Departamentos
+        modelBuilder.Entity<Departamento>(dp =>
+            {
+                dp.HasIndex(d => d.Nombre).IsUnique();
+                dp.HasOne(d => d.Jefe)
+                  .WithOne(j => j.Departamento)
+                  .HasForeignKey<Departamento>(d => d.JefeId);
+            });
 
         base.OnModelCreating(modelBuilder);
     }

@@ -18,4 +18,9 @@ public class Departamento
     // Navegaciones; EFCore
     [NotMapped]
     public Empleado Jefe { get; set; }
+
+    // ORM: Object Relational Mapper
+    [NotMapped]
+    public List<Empleado> Empleados { get; set; }
+    // SELECT E.* FROM Departamentos D JOIN Empleados E ON D.Id = E.DepartamentoId
 }

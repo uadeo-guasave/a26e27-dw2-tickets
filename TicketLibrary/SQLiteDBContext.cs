@@ -8,7 +8,7 @@ public class SQLiteDBContext : DbContext
     public DbSet<Empleado> Empleados { get; set; }
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
-        optionsBuilder.UseSqlite("Datasource=./db/tickets.db");
+        optionsBuilder.UseSqlite("Datasource=tickets.db");
         base.OnConfiguring(optionsBuilder);
     }
 
@@ -19,9 +19,16 @@ public class SQLiteDBContext : DbContext
         modelBuilder.Entity<Departamento>(dp =>
             {
                 dp.HasIndex(d => d.Nombre).IsUnique();
+
                 dp.HasOne(d => d.Jefe)
-                  .WithOne(j => j.Departamento)
-                  .HasForeignKey<Departamento>(d => d.JefeId);
+                  .WithMany()
+                  .HasForeignKey(d => d.JefeId)
+                  .OnDelete(DeleteBehavior.Restrict);
+
+                dp.HasMany(d => d.Empleados)
+                  .WithOne(e => e.Departamento)
+                  .HasForeignKey(e => e.DepartamentoId)
+                  .OnDelete(DeleteBehavior.Restrict);
             });
 
         base.OnModelCreating(modelBuilder);

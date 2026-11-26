@@ -12,12 +12,12 @@ public class Departamento
     public string Nombre { get; set; } = String.Empty;
 
     [Column("EmpleadoId"), ForeignKey("FK_Departamento_Empleado_Id")]
-    public int JefeId { get; set; }
+    public int? JefeId { get; set; }
 
 
     // Navegaciones; EFCore
     [NotMapped]
-    public Empleado Jefe { get; set; }
+    public Empleado? Jefe { get; set; }
 
     // ORM: Object Relational Mapper
     [NotMapped]

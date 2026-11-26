@@ -6,6 +6,7 @@ public class SQLiteDBContext : DbContext
 {
     public DbSet<Departamento> Departamentos { get; set; }
     public DbSet<Empleado> Empleados { get; set; }
+    public DbSet<Ticket> Tickets { get; set; }
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         optionsBuilder.UseSqlite("Datasource=tickets.db");
@@ -29,6 +30,19 @@ public class SQLiteDBContext : DbContext
                   .WithOne(e => e.Departamento)
                   .HasForeignKey(e => e.DepartamentoId)
                   .OnDelete(DeleteBehavior.Restrict);
+            });
+
+        // Configuración de Tickets
+        modelBuilder.Entity<Ticket>(t =>
+            {
+                t.HasOne(x => x.QuienRegistra).WithMany()
+                 .HasForeignKey(x => x.QuienRegistraId).OnDelete(DeleteBehavior.Restrict);
+                t.HasOne(x => x.QuienSolicita).WithMany()
+                 .HasForeignKey(x => x.QuienSolicitaId).OnDelete(DeleteBehavior.Restrict);
+                t.HasOne(x => x.QuienAtiende).WithMany()
+                 .HasForeignKey(x => x.QuienAtiendeId).OnDelete(DeleteBehavior.Restrict);
+                t.HasOne(x => x.AreaDeSolicitud).WithMany()
+                 .HasForeignKey(x => x.AreaDeSolicitudId).OnDelete(DeleteBehavior.Restrict);
             });
 
         base.OnModelCreating(modelBuilder);

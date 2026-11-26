@@ -10,4 +10,8 @@
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.13" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="../TicketLibrary/TicketLibrary.csproj" />
+  </ItemGroup>
+
 </Project>
